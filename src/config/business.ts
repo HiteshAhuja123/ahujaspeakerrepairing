@@ -3,7 +3,7 @@
  * Verified from official owner brief and shop visiting card.
  */
 export const business = {
-  siteUrl: "https://ahujaspeakers.com",
+  siteUrl: "https://ahujaspeakerrepairing.vercel.app",
   name: "AHUJA SPEAKERS",
   shortName: "AHUJA",
   descriptor: "SPEAKERS",
