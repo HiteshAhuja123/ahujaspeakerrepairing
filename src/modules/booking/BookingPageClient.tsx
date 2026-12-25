@@ -299,7 +299,7 @@ export function BookingPageClient() {
     <div className="min-h-[100svh] bg-ivory text-ink">
       {/* Sticky Dark Header */}
       <header className="sticky top-0 z-40 border-b border-ivory/10 bg-obsidian/95 text-ivory backdrop-blur-md">
-        <div className="container-x flex h-16 items-center justify-between gap-3">
+        <div className="container-x flex h-[4.25rem] items-center justify-between gap-3 sm:h-[4.5rem]">
           <Link href="/" aria-label="AHUJA SPEAKERS — Home" className="shrink-0">
             <Wordmark tone="light" size="sm" />
           </Link>

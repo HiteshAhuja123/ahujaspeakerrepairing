@@ -19,6 +19,10 @@ export interface ImageAsset {
   };
 }
 
+export interface DriverAsset extends ImageAsset {
+  model: string;
+}
+
 export const assets = {
   hero: {
     leftSpeaker: {
@@ -177,7 +181,107 @@ export const assets = {
         },
       },
     ] satisfies ImageAsset[],
-    drivers: null as ImageAsset | null,
-    highs: null as ImageAsset | null,
+    drivers: [
+      {
+        model: "HF-450",
+        src: "/images/components/drivers/hf-450-driver.jpg",
+        alt: {
+          en: "HF-450 professional black finned high-frequency compression driver",
+          hi: "HF-450 प्रोफेशनल ब्लैक हाई-फ्रीक्वेंसी कम्प्रेशन ड्राइवर",
+          mr: "HF-450 प्रोफेशनल ब्लॅक हाय-फ्रिक्वेन्सी कॉम्प्रेशन ड्रायव्हर",
+        },
+        caption: {
+          en: "HF-450 Compression Driver",
+          hi: "HF-450 कम्प्रेशन ड्राइवर",
+          mr: "HF-450 कॉम्प्रेशन ड्रायव्हर",
+        },
+      },
+      {
+        model: "HRV 450 Plus",
+        src: "/images/components/drivers/hrv-450-plus-driver.jpg",
+        alt: {
+          en: "HRV 450 Plus professional compression driver with finned aluminum housing",
+          hi: "HRV 450 Plus प्रोफेशनल कम्प्रेशन ड्राइवर",
+          mr: "HRV 450 Plus प्रोफेशनल कॉम्प्रेशन ड्रायव्हर",
+        },
+        caption: {
+          en: "HRV 450 Plus Compression Driver",
+          hi: "HRV 450 Plus कम्प्रेशन ड्राइवर",
+          mr: "HRV 450 Plus कॉम्प्रेशन ड्रायव्हर",
+        },
+      },
+      {
+        model: "HF-518",
+        src: "/images/components/drivers/hf-518-driver.jpg",
+        alt: {
+          en: "HF-518 professional high-frequency compression driver with finned aluminum housing",
+          hi: "HF-518 प्रोफेशनल हाई-फ्रीक्वेंसी कम्प्रेशन ड्राइवर",
+          mr: "HF-518 प्रोफेशनल हाय-फ्रिक्वेन्सी कॉम्प्रेशन ड्रायव्हर",
+        },
+        caption: {
+          en: "HF-518 Compression Driver",
+          hi: "HF-518 कम्प्रेशन ड्राइवर",
+          mr: "HF-518 कॉम्प्रेशन ड्रायव्हर",
+        },
+      },
+      {
+        model: "HF-750",
+        src: "/images/components/drivers/hf-750-driver.jpg",
+        alt: {
+          en: "HF-750 heavy-duty high-frequency compression driver with machined aluminum fins",
+          hi: "HF-750 हैवी-ड्यूटी हाई-फ्रीक्वेंसी कम्प्रेशन ड्राइवर",
+          mr: "HF-750 हेवी-ड्युटी हाय-फ्रिक्वेन्सी कॉम्प्रेशन ड्रायव्हर",
+        },
+        caption: {
+          en: "HF-750 Compression Driver",
+          hi: "HF-750 कम्प्रेशन ड्राइवर",
+          mr: "HF-750 कॉम्प्रेशन ड्रायव्हर",
+        },
+      },
+      {
+        model: "D 26 HF",
+        src: "/images/components/drivers/d26-hf-driver.jpg",
+        alt: {
+          en: "D 26 HF screw-on high-frequency compression driver with mesh throat",
+          hi: "D 26 HF हाई-फ्रीक्वेंसी कम्प्रेशन ड्राइवर",
+          mr: "D 26 HF हाय-फ्रिक्वेन्सी कॉम्प्रेशन ड्रायव्हर",
+        },
+        caption: {
+          en: "D 26 HF Compression Driver",
+          hi: "D 26 HF कम्प्रेशन ड्राइवर",
+          mr: "D 26 HF कॉम्प्रेशन ड्रायव्हर",
+        },
+      },
+    ] satisfies DriverAsset[],
+    highs: [
+      {
+        model: "7×3 Cast Al",
+        src: "/images/components/highs/flare-7x3-cast-aluminium.jpg",
+        alt: {
+          en: "7 x 3 inch cast aluminium high-frequency horn flare with 1-1/4 inch thread",
+          hi: "7 x 3 इंच कास्ट एल्युमिनियम हाई-फ्रीक्वेंसी फ्लेयर",
+          mr: "7 x 3 इंच कास्ट ॲल्युमिनियम हाय-फ्रिक्वेन्सी फ्लेअर",
+        },
+        caption: {
+          en: "7×3 Cast Aluminium HF Flare · 1¼\" Thread",
+          hi: "7×3 कास्ट एल्युमिनियम एचएफ फ्लेयर · 1¼\" थ्रेड",
+          mr: "7×3 कास्ट ॲल्युमिनियम एचएफ फ्लेअर · 1¼\" थ्रेड",
+        },
+      },
+      {
+        model: "10×4 PVC",
+        src: "/images/components/highs/flare-10x4-pvc.jpg",
+        alt: {
+          en: "10 x 4 inch heavy-duty PVC high-frequency horn flare",
+          hi: "10 x 4 इंच पीवीसी हाई-फ्रीक्वेंसी फ्लेयर",
+          mr: "10 x 4 इंच पीव्हीसी हाय-फ्रिक्वेन्सी फ्लेअर",
+        },
+        caption: {
+          en: "10×4 inch PVC HF Flare",
+          hi: "10×4 इंच पीवीसी एचएफ फ्लेयर",
+          mr: "10×4 इंच पीव्हीसी एचएफ फ्लेअर",
+        },
+      },
+    ] satisfies DriverAsset[],
   },
 } as const;

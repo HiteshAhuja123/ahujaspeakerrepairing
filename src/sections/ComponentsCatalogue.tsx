@@ -9,66 +9,12 @@ import { useLanguage } from "@/i18n/LanguageContext";
 import { assets } from "@/data/assets";
 import { links } from "@/lib/links";
 
-/** Minimal industrial schematic visuals for non-diaphragm component cards until real photos are added */
-function ComponentSchematic({ kind }: { kind: "crossovers" | "drivers" | "highs" }) {
-  if (kind === "crossovers") {
-    return (
-      <svg viewBox="0 0 280 140" aria-hidden className="h-32 w-full text-slate">
-        <rect x="20" y="20" width="240" height="100" rx="10" fill="#eceae2" stroke="#22303c" strokeOpacity="0.2" />
-        {/* Passive LC filter schematic */}
-        <path d="M40 70 H75" stroke="#22303c" strokeWidth="2" />
-        <path
-          d="M75 70 C79 54, 89 54, 93 70 C97 54, 107 54, 111 70 C115 54, 125 54, 129 70"
-          fill="none"
-          stroke="#865e2e"
-          strokeWidth="2.4"
-        />
-        <path d="M129 70 H165" stroke="#22303c" strokeWidth="2" />
-        {/* Capacitor plates */}
-        <path d="M165 52 V88 M177 52 V88" stroke="#1e5b57" strokeWidth="2.6" />
-        <path d="M177 70 H240" stroke="#22303c" strokeWidth="2" />
-        <circle cx="40" cy="70" r="4" fill="#22303c" />
-        <circle cx="240" cy="70" r="4" fill="#865e2e" />
-        <text x="40" y="106" fontSize="9" fontWeight="700" fill="#53626f" letterSpacing="1.2">
-          IN
-        </text>
-        <text x="205" y="106" fontSize="9" fontWeight="700" fill="#865e2e" letterSpacing="1.2">
-          HF / LF
-        </text>
-      </svg>
-    );
-  }
-
-  if (kind === "drivers") {
-    return (
-      <svg viewBox="0 0 280 140" aria-hidden className="h-32 w-full text-slate">
-        <rect x="20" y="20" width="240" height="100" rx="10" fill="#eceae2" stroke="#22303c" strokeOpacity="0.2" />
-        {/* Compression driver silhouette */}
-        <rect x="70" y="42" width="66" height="56" rx="6" fill="#22303c" fillOpacity="0.12" stroke="#22303c" strokeWidth="1.8" />
-        <rect x="136" y="52" width="28" height="36" rx="3" fill="#865e2e" fillOpacity="0.2" stroke="#865e2e" strokeWidth="1.8" />
-        <path d="M164 58 L208 42 V98 L164 82 Z" fill="none" stroke="#1e5b57" strokeWidth="2" />
-        <circle cx="90" cy="70" r="14" fill="none" stroke="#22303c" strokeOpacity="0.35" strokeDasharray="3 3" />
-      </svg>
-    );
-  }
-
-  return (
-    <svg viewBox="0 0 280 140" aria-hidden className="h-32 w-full text-slate">
-      <rect x="20" y="20" width="240" height="100" rx="10" fill="#eceae2" stroke="#22303c" strokeOpacity="0.2" />
-      {/* High-frequency dispersion wave arcs */}
-      <circle cx="88" cy="70" r="14" fill="#22303c" fillOpacity="0.12" stroke="#22303c" strokeWidth="1.8" />
-      <path d="M112 52 A26 26 0 0 1 112 88" fill="none" stroke="#865e2e" strokeWidth="2.2" strokeLinecap="round" />
-      <path d="M132 42 A42 42 0 0 1 132 98" fill="none" stroke="#1e5b57" strokeWidth="2" strokeLinecap="round" />
-      <path d="M154 34 A56 56 0 0 1 154 106" fill="none" stroke="#22303c" strokeOpacity="0.45" strokeWidth="1.8" strokeLinecap="round" />
-      <path d="M178 28 A72 72 0 0 1 178 112" fill="none" stroke="#22303c" strokeOpacity="0.25" strokeWidth="1.5" strokeLinecap="round" />
-    </svg>
-  );
-}
-
 export function ComponentsCatalogue() {
   const { t, locale } = useLanguage();
   const [activeDiaphragm, setActiveDiaphragm] = useState(0);
   const [activeCrossover, setActiveCrossover] = useState(0);
+  const [activeDriver, setActiveDriver] = useState(0);
+  const [activeHighs, setActiveHighs] = useState(0);
 
   const diaphragmItem = t.components.items[0];
   const otherItems = t.components.items.slice(1);
@@ -185,12 +131,33 @@ export function ComponentsCatalogue() {
           {otherItems.map((item, idx) => {
             const slotKey = item.id as "crossovers" | "drivers" | "highs";
             const crossoverPhotos = slotKey === "crossovers" ? assets.components.crossovers : null;
-            const singlePhoto =
-              slotKey === "drivers"
-                ? assets.components.drivers
-                : slotKey === "highs"
-                  ? assets.components.highs
-                  : null;
+            const driverPhotos = slotKey === "drivers" ? assets.components.drivers : null;
+            const highsPhotos = slotKey === "highs" ? assets.components.highs : null;
+
+            const activeDriverItem = driverPhotos ? driverPhotos[activeDriver] : null;
+            const activeHighsItem = highsPhotos ? highsPhotos[activeHighs] : null;
+
+            const whatsappMsg =
+              slotKey === "drivers" && activeDriverItem
+                ? locale === "hi"
+                  ? `नमस्ते AHUJA SPEAKERS, मुझे ${activeDriverItem.model} कम्प्रेशन ड्राइवर के बारे में जानकारी चाहिए।`
+                  : locale === "mr"
+                    ? `नमस्कार AHUJA SPEAKERS, मला ${activeDriverItem.model} कॉम्प्रेशन ड्रायव्हरबद्दल माहिती हवी आहे.`
+                    : `Hello AHUJA SPEAKERS, I would like to enquire about the ${activeDriverItem.model} Compression Driver.`
+                : slotKey === "highs" && activeHighsItem
+                  ? locale === "hi"
+                    ? `नमस्ते AHUJA SPEAKERS, मुझे ${activeHighsItem.caption?.hi ?? activeHighsItem.model} (Highs) के बारे में जानकारी चाहिए।`
+                    : locale === "mr"
+                      ? `नमस्कार AHUJA SPEAKERS, मला ${activeHighsItem.caption?.mr ?? activeHighsItem.model} (Highs) बद्दल माहिती हवी आहे.`
+                      : `Hello AHUJA SPEAKERS, I would like to enquire about the ${activeHighsItem.caption?.en ?? activeHighsItem.model}.`
+                  : item.whatsappMessage;
+
+            const buttonLabel =
+              slotKey === "drivers" && activeDriverItem
+                ? `${item.cta} (${activeDriverItem.model})`
+                : slotKey === "highs" && activeHighsItem
+                  ? `${item.cta} (${activeHighsItem.model})`
+                  : item.cta;
 
             return (
               <Reveal
@@ -247,21 +214,106 @@ export function ComponentsCatalogue() {
                         })}
                       </div>
                     </div>
-                  ) : singlePhoto ? (
-                    <div className="relative mb-5 aspect-[4/3] w-full overflow-hidden rounded-xl border border-slate/10 bg-white">
-                      <Image
-                        src={singlePhoto.src}
-                        alt={singlePhoto.alt[locale]}
-                        fill
-                        sizes="(min-width: 768px) 30vw, 100vw"
-                        className="object-contain p-3"
-                      />
+                  ) : driverPhotos && activeDriverItem ? (
+                    <div className="mb-5">
+                      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl border border-slate/10 bg-white">
+                        <Image
+                          src={activeDriverItem.src}
+                          alt={activeDriverItem.alt[locale]}
+                          fill
+                          sizes="(min-width: 768px) 30vw, 100vw"
+                          className="object-contain p-3 pb-10"
+                        />
+                        <div className="absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-between rounded-lg bg-obsidian/90 px-3 py-1.5 text-xs font-bold text-ivory backdrop-blur-xs">
+                          <span>{activeDriverItem.caption?.[locale] ?? activeDriverItem.model}</span>
+                          <span className="font-display text-bronze">{activeDriverItem.model}</span>
+                        </div>
+                      </div>
+                      <div className="mt-2 grid grid-cols-5 gap-1.5">
+                        {driverPhotos.map((drv, dIdx) => {
+                          const isActive = dIdx === activeDriver;
+                          return (
+                            <button
+                              key={drv.model}
+                              type="button"
+                              onClick={() => setActiveDriver(dIdx)}
+                              aria-label={drv.model}
+                              aria-pressed={isActive}
+                              className={`flex cursor-pointer flex-col items-center justify-center gap-1 rounded-lg border p-1 text-center transition ${
+                                isActive
+                                  ? "border-bronze bg-slate text-ivory ring-2 ring-bronze/35"
+                                  : "border-slate/15 bg-white text-slate opacity-80 hover:opacity-100"
+                              }`}
+                            >
+                              <span className="relative aspect-square w-full overflow-hidden rounded-sm bg-white">
+                                <Image
+                                  src={drv.src}
+                                  alt={drv.alt[locale]}
+                                  fill
+                                  sizes="56px"
+                                  className="object-contain p-0.5"
+                                />
+                              </span>
+                              <span className="w-full truncate font-display text-[0.6rem] font-extrabold leading-tight">
+                                {drv.model === "HRV 450 Plus" ? "450+" : drv.model}
+                              </span>
+                            </button>
+                          );
+                        })}
+                      </div>
                     </div>
-                  ) : (
-                    <div className="mb-5 overflow-hidden rounded-xl">
-                      <ComponentSchematic kind={slotKey} />
+                  ) : highsPhotos && activeHighsItem ? (
+                    <div className="mb-5">
+                      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl border border-slate/10 bg-white">
+                        <Image
+                          src={activeHighsItem.src}
+                          alt={activeHighsItem.alt[locale]}
+                          fill
+                          sizes="(min-width: 768px) 30vw, 100vw"
+                          className="object-contain p-3 pb-10"
+                        />
+                        <div className="absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-between gap-2 rounded-lg bg-obsidian/90 px-3 py-1.5 text-xs font-bold text-ivory backdrop-blur-xs">
+                          <span className="truncate">
+                            {activeHighsItem.caption?.[locale] ?? activeHighsItem.model}
+                          </span>
+                          <span className="shrink-0 font-display text-bronze">
+                            {activeHighsItem.model}
+                          </span>
+                        </div>
+                      </div>
+                      <div className="mt-2 grid grid-cols-2 gap-2">
+                        {highsPhotos.map((hf, hIdx) => {
+                          const isActive = hIdx === activeHighs;
+                          return (
+                            <button
+                              key={hf.model}
+                              type="button"
+                              onClick={() => setActiveHighs(hIdx)}
+                              aria-pressed={isActive}
+                              className={`flex min-h-10 cursor-pointer items-center gap-2 rounded-xl border px-2.5 py-1.5 text-left transition ${
+                                isActive
+                                  ? "border-bronze bg-slate text-ivory ring-2 ring-bronze/35"
+                                  : "border-slate/15 bg-white text-slate hover:border-slate/40"
+                              }`}
+                            >
+                              <span className="relative size-8 shrink-0 overflow-hidden rounded-md bg-white">
+                                <Image
+                                  src={hf.src}
+                                  alt={hf.alt[locale]}
+                                  fill
+                                  sizes="48px"
+                                  className="object-contain p-0.5"
+                                />
+                              </span>
+                              <span className="font-display text-xs font-extrabold tracking-wide">
+                                {hf.model}
+                              </span>
+                            </button>
+                          );
+                        })}
+                      </div>
                     </div>
-                  )}
+                  ) : null}
 
                   <h3 className="t-h3 text-slate">{item.title}</h3>
                   <p className="mt-1.5 text-xs font-bold uppercase tracking-wider text-bronze-deep">
@@ -275,14 +327,14 @@ export function ComponentsCatalogue() {
                     <p className="mb-3 text-xs text-muted">{item.photoNote}</p>
                   )}
                   <Button
-                    href={links.whatsapp(item.whatsappMessage)}
+                    href={links.whatsapp(whatsappMsg)}
                     target="_blank"
                     rel="noopener noreferrer"
                     variant="secondary"
                     className="w-full"
                   >
                     <MessageCircle size={17} aria-hidden />
-                    <span>{item.cta}</span>
+                    <span>{buttonLabel}</span>
                   </Button>
                 </div>
               </Reveal>

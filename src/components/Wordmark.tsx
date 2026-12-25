@@ -47,11 +47,15 @@ export function Wordmark({
   showEst?: boolean;
   className?: string;
 }) {
-  const h = { sm: "h-[0.95rem]", md: "h-6", lg: "h-8 sm:h-9" }[size];
+  const h = {
+    sm: "h-[1.2rem] sm:h-[1.45rem]",
+    md: "h-6 sm:h-7",
+    lg: "h-8 sm:h-10",
+  }[size];
   const subSize = {
-    sm: "text-[0.52rem] tracking-[0.52em]",
-    md: "text-[0.62rem] tracking-[0.56em]",
-    lg: "text-[0.7rem] tracking-[0.58em]",
+    sm: "text-[0.58rem] tracking-[0.48em] sm:text-[0.66rem] sm:tracking-[0.54em]",
+    md: "text-[0.66rem] tracking-[0.56em]",
+    lg: "text-[0.72rem] tracking-[0.58em]",
   }[size];
 
   return (

@@ -51,7 +51,7 @@ export function Header() {
             : "bg-obsidian/75 backdrop-blur-sm"
         }`}
       >
-        <div className="container-x flex h-16 items-center justify-between gap-3">
+        <div className="container-x flex h-[4.25rem] items-center justify-between gap-3 sm:h-[4.5rem]">
           <a
             href="#home"
             aria-label="AHUJA SPEAKERS — Home"
