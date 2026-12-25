@@ -9,7 +9,7 @@ import { useLanguage } from "@/i18n/LanguageContext";
 import { assets } from "@/data/assets";
 import { links } from "@/lib/links";
 
-export function Hero({ onOpenBooking }: { onOpenBooking: () => void }) {
+export function Hero() {
   const { t, locale } = useLanguage();
 
   return (
@@ -87,13 +87,7 @@ export function Hero({ onOpenBooking }: { onOpenBooking: () => void }) {
                 <span>{t.hero.ctaExplore}</span>
                 <ArrowDownRight size={18} aria-hidden />
               </Button>
-              <Button
-                asButton
-                type="button"
-                onClick={onOpenBooking}
-                variant="bronze"
-                className="w-full whitespace-nowrap px-5 sm:w-auto"
-              >
+              <Button href="/book" variant="bronze" className="w-full whitespace-nowrap px-5 sm:w-auto">
                 <CalendarCheck2 size={18} aria-hidden />
                 <span>{t.hero.ctaBook}</span>
               </Button>

@@ -8,7 +8,7 @@ import { links } from "@/lib/links";
 
 const SIZE_INDICATORS = ['6"', '8"', '10"', '12"', '15"', '18"', '21"', "All Sizes"];
 
-export function RepairServices({ onOpenBooking }: { onOpenBooking: () => void }) {
+export function RepairServices() {
   const { t, locale } = useLanguage();
 
   return (
@@ -131,7 +131,7 @@ export function RepairServices({ onOpenBooking }: { onOpenBooking: () => void })
               <MessageCircle size={18} aria-hidden />
               <span>{t.repair.ctaWhatsapp}</span>
             </Button>
-            <Button asButton type="button" onClick={onOpenBooking} variant="secondary">
+            <Button href="/book" variant="secondary">
               <CalendarCheck2 size={18} aria-hidden />
               <span>{t.repair.ctaBookPreview}</span>
             </Button>

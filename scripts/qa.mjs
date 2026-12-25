@@ -156,19 +156,32 @@ async function main() {
         await new Promise((r) => setTimeout(r, 400));
         persistedLang = await page.evaluate(() => document.documentElement.lang);
 
-        // Switch back to EN and test Booking Preview Modal
+        // Switch back to EN and test /book page end-to-end
         await page.click('header button[aria-label="English"]');
         await new Promise((r) => setTimeout(r, 300));
-        const buttons = await page.$$("button");
-        for (const btn of buttons) {
-          const text = await btn.evaluate((el) => el.textContent || "");
-          if (text.includes("Book a Speaker Repair")) {
-            await btn.click();
-            break;
-          }
+        await page.goto(`${URL}/book`, { waitUntil: "networkidle2", timeout: 30000 });
+        await new Promise((r) => setTimeout(r, 500));
+        await page.screenshot({ path: path.join(OUT_DIR, `${vp.name}-book-en.png`), fullPage: true });
+
+        // Fill & submit booking form to verify reference + Dad's WhatsApp link
+        await page.type("#customer-name", "Rahul DJ Sound");
+        await page.type("#customer-phone", "9876543210");
+        await page.click('button[type="submit"]');
+        await new Promise((r) => setTimeout(r, 500));
+        const bookingAudit = await page.evaluate(() => {
+          const waBtn = document.querySelector('a[href*="wa.me/919890812880"]');
+          const refText = document.body.innerText.match(/AHJ-\d{4}-\d{4}/)?.[0] || null;
+          return {
+            refText,
+            hasDadWhatsapp: Boolean(waBtn),
+            overflow: document.documentElement.scrollWidth > window.innerWidth,
+          };
+        });
+        console.log("Booking flow audit:", JSON.stringify(bookingAudit));
+        if (!bookingAudit.refText || !bookingAudit.hasDadWhatsapp || bookingAudit.overflow) {
+          errors.push({ viewport: vp.name, bookingAudit });
         }
-        await new Promise((r) => setTimeout(r, 450));
-        await page.screenshot({ path: path.join(OUT_DIR, `${vp.name}-booking-modal.png`) });
+        await page.screenshot({ path: path.join(OUT_DIR, `${vp.name}-book-confirmed.png`), fullPage: true });
       }
 
       summary.push({

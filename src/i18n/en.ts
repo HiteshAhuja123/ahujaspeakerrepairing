@@ -130,7 +130,7 @@ export const en: TranslationDictionary = {
     collectionNote:
       "Shop policy note: Please collect completed speakers promptly — as noted on our shop card, we are not responsible for goods left uncollected after 7 days.",
     ctaWhatsapp: "Enquire About Speaker Repair",
-    ctaBookPreview: "Preview Online Repair Booking",
+    ctaBookPreview: "Book a Speaker Repair",
   },
   hmAudio: {
     eyebrow: "Our Own Speaker Brand",
@@ -308,11 +308,11 @@ export const en: TranslationDictionary = {
     ctaCall: "Call 9890812880",
     ctaDirections: "Get Directions",
     nearbyHeading: "Serving DJ & audio professionals across",
-    bookingBannerBadge: "Coming in Phase 2",
-    bookingBannerTitle: "Online Repair Appointment Booking",
+    bookingBannerBadge: "Fast Mobile Booking",
+    bookingBannerTitle: "Book a Speaker Repair Appointment",
     bookingBannerCopy:
-      "Soon you will be able to pick a time slot, enter your speaker size, upload speaker photos from your phone and track confirmation directly on WhatsApp. Until then, send your speaker photos on WhatsApp for quick help.",
-    bookingBannerCta: "Preview Booking Flow",
+      "Select your speaker size, quantity, issue and preferred visit time (10 AM – 8 PM, Tuesday to Sunday). Send your appointment directly to P. D. Ahuja on WhatsApp and attach speaker photos in the same chat.",
+    bookingBannerCta: "Book Appointment Now",
   },
   footer: {
     tagline:
@@ -341,15 +341,52 @@ export const en: TranslationDictionary = {
       "Hello AHUJA SPEAKERS, I have a question about a DJ speaker repair at your Ulhasnagar workshop.",
   },
   booking: {
+    pageTitle: "Book a Speaker Repair Appointment",
+    pageEyebrow: "AHUJA SPEAKERS · Ulhasnagar Workshop",
+    pageSubtitle:
+      "Fill in your speaker details and preferred visit time below. Your complete appointment request will open directly on WhatsApp to P. D. Ahuja (9890812880) for confirmation.",
+    backToHome: "Back to Home",
     modalTitle: "Book a Speaker Repair",
-    modalBadge: "Online Booking · Launching in Phase 2",
+    modalBadge: "Direct WhatsApp Appointment",
     modalSubtitle:
-      "Our mobile appointment system with live slot availability and photo uploads is coming in Phase 2. You can preview the steps below or send your details on WhatsApp right now.",
+      "Share your speaker details and preferred time directly with our Ulhasnagar shop.",
     phase1Notice:
-      "Every online booking request will be manually reviewed and confirmed by our shop before your appointment is finalised (Monday closed).",
-    fallbackWhatsappCta: "Send Repair Request on WhatsApp Now",
+      "Every appointment request is reviewed and confirmed directly by our shop on WhatsApp (Tuesday – Sunday, 10:00 AM – 8:00 PM; Monday closed).",
+    fallbackWhatsappCta: "Send Appointment on WhatsApp",
     fallbackCallCta: "Call +91 98908 12880",
     closeLabel: "Close",
+    services: [
+      { id: "repair", label: "DJ Speaker Repair", hint: "Fault check & repair for all speaker sizes" },
+      { id: "reconing", label: "Speaker Reconing", hint: "Full acoustic reconing for heavy DJ use" },
+      { id: "driver", label: "Driver / Diaphragm Service", hint: "High-frequency driver or diaphragm issue" },
+      { id: "inspection", label: "Inspection & Advice", hint: "Bring the speaker for counter assessment" },
+    ],
+    timeWindows: [
+      { id: "10-12", label: "10:00 AM – 12:00 PM" },
+      { id: "12-14", label: "12:00 PM – 2:00 PM" },
+      { id: "14-16", label: "2:00 PM – 4:00 PM" },
+      { id: "16-18", label: "4:00 PM – 6:00 PM" },
+      { id: "18-20", label: "6:00 PM – 8:00 PM" },
+    ],
+    quickIssues: [
+      "No sound / Dead speaker",
+      "Voice crackling or rubbing",
+      "Torn cone / Needs reconing",
+      "Highs / Diaphragm not working",
+    ],
+    otherSizeLabel: "Other",
+    problemPlaceholder: "Example: 15-inch DJ woofer crackling at high volume after an event...",
+    namePlaceholder: "Enter your full name",
+    phonePlaceholder: "10-digit mobile number",
+    photoWhatsappTip:
+      "Tip: When WhatsApp opens with your booking message, you can attach photos or a short video of your speaker right inside the same chat.",
+    mondayBadge: "Closed",
+    orPickDate: "Or choose another date",
+    summaryHeading: "Appointment Request Ready",
+    openWhatsappAgain: "Send on WhatsApp Now",
+    copyMessage: "Copy Booking Details",
+    copiedMessage: "Copied!",
+    bookAnother: "Book Another Speaker",
     fields: {
       serviceType: "Repair service",
       speakerSize: "Speaker size (all sizes supported)",

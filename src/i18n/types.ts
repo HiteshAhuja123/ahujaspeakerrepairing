@@ -180,6 +180,10 @@ export interface TranslationDictionary {
    * Pre-wired across English, Hindi, and Marathi so Phase 2 integrates cleanly.
    */
   booking: {
+    pageTitle: string;
+    pageEyebrow: string;
+    pageSubtitle: string;
+    backToHome: string;
     modalTitle: string;
     modalBadge: string;
     modalSubtitle: string;
@@ -187,6 +191,28 @@ export interface TranslationDictionary {
     fallbackWhatsappCta: string;
     fallbackCallCta: string;
     closeLabel: string;
+    services: {
+      id: string;
+      label: string;
+      hint: string;
+    }[];
+    timeWindows: {
+      id: string;
+      label: string;
+    }[];
+    quickIssues: string[];
+    otherSizeLabel: string;
+    problemPlaceholder: string;
+    namePlaceholder: string;
+    phonePlaceholder: string;
+    photoWhatsappTip: string;
+    mondayBadge: string;
+    orPickDate: string;
+    summaryHeading: string;
+    openWhatsappAgain: string;
+    copyMessage: string;
+    copiedMessage: string;
+    bookAnother: string;
     fields: {
       serviceType: string;
       speakerSize: string;

@@ -8,7 +8,7 @@ import { useLanguage } from "@/i18n/LanguageContext";
 import { business } from "@/config/business";
 import { links } from "@/lib/links";
 
-export function Contact({ onOpenBooking }: { onOpenBooking: () => void }) {
+export function Contact() {
   const { t, locale } = useLanguage();
 
   return (
@@ -194,13 +194,7 @@ export function Contact({ onOpenBooking }: { onOpenBooking: () => void }) {
               </p>
             </div>
             <div className="mt-6">
-              <Button
-                asButton
-                type="button"
-                onClick={onOpenBooking}
-                variant="primary"
-                className="w-full sm:w-auto"
-              >
+              <Button href="/book" variant="primary" className="w-full sm:w-auto">
                 <CalendarCheck2 size={18} aria-hidden />
                 <span>{t.contact.bookingBannerCta}</span>
               </Button>

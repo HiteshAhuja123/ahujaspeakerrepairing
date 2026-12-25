@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import { Header, MobileActionBar } from "@/components/Header";
 import { Hero } from "@/sections/Hero";
 import { Legacy } from "@/sections/Legacy";
@@ -11,27 +10,23 @@ import { AnatomyPreview } from "@/modules/anatomy/AnatomyPreview";
 import { Workshop } from "@/sections/Workshop";
 import { Contact } from "@/sections/Contact";
 import { Footer } from "@/sections/Footer";
-import { BookingPreviewModal } from "@/modules/booking/BookingPreviewModal";
 
 export function HomeClient() {
-  const [bookingOpen, setBookingOpen] = useState(false);
-
   return (
     <>
       <Header />
       <main id="main-content">
-        <Hero onOpenBooking={() => setBookingOpen(true)} />
+        <Hero />
         <Legacy />
-        <RepairServices onOpenBooking={() => setBookingOpen(true)} />
+        <RepairServices />
         <HMAudio />
         <ComponentsCatalogue />
         <AnatomyPreview />
         <Workshop />
-        <Contact onOpenBooking={() => setBookingOpen(true)} />
+        <Contact />
       </main>
       <Footer />
       <MobileActionBar />
-      <BookingPreviewModal open={bookingOpen} onClose={() => setBookingOpen(false)} />
     </>
   );
 }
