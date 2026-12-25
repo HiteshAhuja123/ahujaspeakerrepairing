@@ -105,25 +105,6 @@ export interface TranslationDictionary {
       photoNote?: string;
     }[];
   };
-  anatomy: {
-    eyebrow: string;
-    phaseBadge: string;
-    heading: string;
-    intro: string;
-    disclaimer: string;
-    features: {
-      title: string;
-      description: string;
-    }[];
-    diagramTitle: string;
-    diagramSubtitle: string;
-    calloutParts: {
-      id: string;
-      label: string;
-      role: string;
-    }[];
-    ctaNotify: string;
-  };
   workshop: {
     eyebrow: string;
     heading: string;
@@ -173,7 +154,6 @@ export interface TranslationDictionary {
     repair: string;
     hmAudioGeneral: string;
     componentsGeneral: string;
-    anatomyInterest: string;
   };
   /**
    * Phase 2 Online Booking & Notification Dictionary.

@@ -234,44 +234,6 @@ export const en: TranslationDictionary = {
       },
     ],
   },
-  anatomy: {
-    eyebrow: "The Anatomy of Sound",
-    phaseBadge: "Phase 2 Interactive Preview",
-    heading: "Understand what happens inside a DJ speaker.",
-    intro:
-      "We are designing an interactive 3D speaker learning experience so DJ operators and audio enthusiasts can explore how a professional speaker works and why precision reconing matters.",
-    disclaimer:
-      "Educational visualisation preview only — internal speaker components shown below illustrate speaker anatomy and repair craftsmanship, and are not listed as separate retail products.",
-    features: [
-      {
-        title: "Interactive 3D Exploded View",
-        description:
-          "Pull apart a realistic DJ speaker layer by layer to inspect its acoustic architecture.",
-      },
-      {
-        title: "Clickable Internal Anatomy",
-        description:
-          "Tap individual internal structures to understand what causes distortion, rubbing or failure.",
-      },
-      {
-        title: "Scratch-to-Restore & Sound Waves",
-        description:
-          "Visualise damaged vs. reconed speaker performance with animated acoustic motion.",
-      },
-    ],
-    diagramTitle: "Acoustic Cross-Section Blueprint",
-    diagramSubtitle: "Educational architecture preview · Interactive 3D launching in Phase 2",
-    calloutParts: [
-      { id: "dust-cap", label: "Dust Cap", role: "Shields the internal magnetic gap from dust and debris." },
-      { id: "cone", label: "Cone", role: "Moves air to convert mechanical motion into acoustic pressure." },
-      { id: "surround", label: "Surround", role: "Suspends the outer edge of the cone for controlled excursion." },
-      { id: "spider", label: "Spider", role: "Centers the moving assembly linearly inside the gap." },
-      { id: "voice-coil", label: "Voice Coil", role: "Drives cone movement when audio current interacts with the magnet." },
-      { id: "basket", label: "Basket", role: "Rigid chassis maintaining alignment across every layer." },
-      { id: "magnet", label: "Magnet", role: "Generates the concentrated magnetic field powering the motor." },
-    ],
-    ctaNotify: "Ask About Speaker Repair Today",
-  },
   workshop: {
     eyebrow: "Our Shop & Workshop",
     heading: "A real workshop in Ulhasnagar. Walk right up to the counter.",
@@ -337,8 +299,6 @@ export const en: TranslationDictionary = {
     hmAudioGeneral: "Hello AHUJA SPEAKERS, I would like to enquire about HM AUDIO speakers.",
     componentsGeneral:
       "Hello AHUJA SPEAKERS, I would like to enquire about speaker components (diaphragms / crossovers / drivers / highs).",
-    anatomyInterest:
-      "Hello AHUJA SPEAKERS, I have a question about a DJ speaker repair at your Ulhasnagar workshop.",
   },
   booking: {
     pageTitle: "Book a Speaker Repair Appointment",
