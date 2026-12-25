@@ -140,12 +140,73 @@ export const assets = {
       },
     },
   ] satisfies ImageAsset[],
-  /** Ready-to-swap photo slots for future real photography */
-  hmAudio: {
-    "10": null as ImageAsset | null,
-    "12": null as ImageAsset | null,
-    "15": null as ImageAsset | null,
-  },
+  hmAudioGallery: [
+    {
+      src: "/images/hm-audio/hm-audio-rear-hero.jpg",
+      alt: {
+        en: "HM AUDIO professional DJ loudspeaker rear three-quarter view showing magnet assembly, cast basket and braided copper leads",
+        hi: "HM AUDIO प्रोफेशनल डीजे लाउडस्पीकर — मैग्नेट, कास्ट बास्केट और कॉपर लीड्स",
+        mr: "HM AUDIO प्रोफेशनल डीजे लाउडस्पीकर — मॅग्नेट, कास्ट बास्केट व कॉपर लीड्स",
+      },
+      caption: {
+        en: "HM AUDIO · Rear & Cast Basket",
+        hi: "HM AUDIO · रियर और कास्ट बास्केट",
+        mr: "HM AUDIO · मागील बाजू व कास्ट बास्केट",
+      },
+    },
+    {
+      src: "/images/hm-audio/hm-audio-front-cone.jpg",
+      alt: {
+        en: "HM AUDIO professional loudspeaker front cone with dual red-stitched surround and black cast mounting rim",
+        hi: "HM AUDIO स्पीकर का फ्रंट कोन और रेड स्टिच्ड सराउंड",
+        mr: "HM AUDIO स्पीकरचा फ्रंट कोन व रेड स्टिच्ड सराउंड",
+      },
+      caption: {
+        en: "Front Cone · Dual Red Stitching",
+        hi: "फ्रंट कोन · डुअल रेड स्टिचिंग",
+        mr: "फ्रंट कोन · ड्युअल रेड स्टिचिंग",
+      },
+    },
+    {
+      src: "/images/hm-audio/hm-audio-high-angle.jpg",
+      alt: {
+        en: "HM AUDIO speaker top-rear view showing HM AUDIO magnet plate and heavy-duty vented pole piece",
+        hi: "HM AUDIO स्पीकर का टॉप-रियर मैग्नेट व्यू",
+        mr: "HM AUDIO स्पीकरचे टॉप-रिअर मॅग्नेट दृश्य",
+      },
+      caption: {
+        en: "Magnet Backplate & Venting",
+        hi: "मैग्नेट बैकप्लेट और वेंटिंग",
+        mr: "मॅग्नेट बॅकप्लेट व व्हेंटिंग",
+      },
+    },
+    {
+      src: "/images/hm-audio/hm-audio-basket-terminals.jpg",
+      alt: {
+        en: "HM AUDIO speaker low profile showing cast aluminum struts and color-coded push terminals",
+        hi: "HM AUDIO स्पीकर का साइड प्रोफाइल — मजबूत बास्केट और टर्मिनल",
+        mr: "HM AUDIO स्पीकरची लो-प्रोफाइल बाजू — कास्ट बास्केट व टर्मिनल",
+      },
+      caption: {
+        en: "Cast Chassis & Push Terminals",
+        hi: "कास्ट चेसिस और पुश टर्मिनल",
+        mr: "कास्ट चेसिस व पुश टर्मिनल",
+      },
+    },
+    {
+      src: "/images/hm-audio/hm-audio-side-profile.jpg",
+      alt: {
+        en: "HM AUDIO professional speaker side elevation showing motor depth and frame structure",
+        hi: "HM AUDIO स्पीकर का पूरा साइड व्यू",
+        mr: "HM AUDIO स्पीकरचे संपूर्ण साइड दृश्य",
+      },
+      caption: {
+        en: "Full Side Elevation",
+        hi: "फुल साइड व्यू",
+        mr: "संपूर्ण साइड प्रोफाइल",
+      },
+    },
+  ] satisfies ImageAsset[],
   components: {
     crossovers: [
       {
