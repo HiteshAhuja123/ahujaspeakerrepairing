@@ -23,6 +23,7 @@ import { Button } from "@/components/Button";
 import { useLanguage } from "@/i18n/LanguageContext";
 import { business } from "@/config/business";
 import { links } from "@/lib/links";
+import { trackEvent } from "@/components/Analytics";
 import type { Locale } from "@/i18n/types";
 
 const SPEAKER_SIZES = ['6"', '8"', '10"', '12"', '15"', '18"', '21"', "Other"] as const;
@@ -262,6 +263,14 @@ export function BookingPageClient() {
       customerPhone: formattedPhone,
       whatsappText,
       whatsappUrl,
+    });
+
+    // Track conversion event (non-PII metadata only)
+    trackEvent("booking_request_created", {
+      service: serviceId,
+      speaker_size: effectiveSize,
+      quantity,
+      language: locale,
     });
 
     // Open WhatsApp directly to Dad's number (9890812880)

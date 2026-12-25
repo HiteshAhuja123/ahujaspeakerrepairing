@@ -3,6 +3,7 @@ import { Sora, Manrope, Noto_Sans_Devanagari } from "next/font/google";
 import "./globals.css";
 import { business } from "@/config/business";
 import { LanguageProvider } from "@/i18n/LanguageContext";
+import { Analytics } from "@/components/Analytics";
 
 const sora = Sora({
   variable: "--font-sora",
@@ -136,6 +137,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
         <LanguageProvider>{children}</LanguageProvider>
+        <Analytics />
       </body>
     </html>
   );

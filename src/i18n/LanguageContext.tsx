@@ -5,6 +5,7 @@ import { en } from "./en";
 import { hi } from "./hi";
 import { mr } from "./mr";
 import type { Locale, TranslationDictionary } from "./types";
+import { trackEvent } from "@/components/Analytics";
 
 const STORAGE_KEY = "ahuja_speakers_lang";
 const COOKIE_KEY = "ahuja_speakers_lang";
@@ -59,6 +60,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 
   const setLocale = useCallback((next: Locale) => {
     setLocaleState(next);
+    trackEvent("language_change", { language: next });
     try {
       window.localStorage.setItem(STORAGE_KEY, next);
       document.cookie = `${COOKIE_KEY}=${next}; path=/; max-age=31536000; SameSite=Lax`;
