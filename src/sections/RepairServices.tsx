@@ -46,25 +46,30 @@ export function RepairServices() {
                 </p>
               </div>
               <div className="lg:col-span-5">
-                <div className="flex flex-wrap gap-2 lg:justify-end">
-                  {SIZE_INDICATORS.map((size) => (
-                    <span
-                      key={size}
-                      className={`rounded-xl px-3.5 py-2 font-display text-sm font-bold tracking-tight ${
-                        size === "All Sizes"
-                          ? "bg-bronze text-obsidian"
-                          : "border border-ivory/15 bg-white/[0.06] text-ivory"
-                      }`}
-                    >
-                      {size === "All Sizes"
-                        ? locale === "hi"
-                          ? "सभी साइज +"
-                          : locale === "mr"
-                            ? "सर्व साईज +"
-                            : "All Sizes +"
-                        : size}
-                    </span>
-                  ))}
+                <div className="rounded-2xl border border-ivory/10 bg-obsidian/40 p-3">
+                  <div className="grid grid-cols-4 gap-2">
+                    {SIZE_INDICATORS.map((size) => {
+                      const isAll = size === "All Sizes";
+                      return (
+                        <span
+                          key={size}
+                          className={`flex h-12 items-center justify-center rounded-xl px-2 text-center font-display text-sm font-bold tracking-tight ${
+                            isAll
+                              ? "bg-bronze text-obsidian"
+                              : "border border-ivory/15 bg-white/[0.05] text-ivory"
+                          }`}
+                        >
+                          {isAll
+                            ? locale === "hi"
+                              ? "सभी +"
+                              : locale === "mr"
+                                ? "सर्व +"
+                                : "All +"
+                            : size}
+                        </span>
+                      );
+                    })}
+                  </div>
                 </div>
               </div>
             </div>
