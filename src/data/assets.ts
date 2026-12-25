@@ -143,7 +143,40 @@ export const assets = {
     "15": null as ImageAsset | null,
   },
   components: {
-    crossovers: null as ImageAsset | null,
+    crossovers: [
+      {
+        src: "/images/components/crossovers/crossover-black-angle.jpg",
+        alt: {
+          en: "Heavy-duty passive speaker crossover network with copper inductor and power resistors, angled view",
+          hi: "कॉपर कॉइल और पावर रेसिस्टर वाला हैवी-ड्यूटी स्पीकर क्रॉसओवर नेटवर्क",
+          mr: "कॉपर कॉइल आणि पॉवर रेझिस्टरसह हेवी-ड्युटी स्पीकर क्रॉसओव्हर नेटवर्क",
+        },
+      },
+      {
+        src: "/images/components/crossovers/crossover-green-angle.jpg",
+        alt: {
+          en: "High-frequency protection crossover network board with bulbs and capacitors, angled view",
+          hi: "बल्ब प्रोटेक्शन और कैपेसिटर वाला हाई-फ्रीक्वेंसी क्रॉसओवर नेटवर्क बोर्ड",
+          mr: "बल्ब प्रोटेक्शन आणि कॅपॅसिटरसह हाय-फ्रिक्वेन्सी क्रॉसओव्हर नेटवर्क बोर्ड",
+        },
+      },
+      {
+        src: "/images/components/crossovers/crossover-black-top.jpg",
+        alt: {
+          en: "Top-down view of black PCB passive speaker crossover network board",
+          hi: "ब्लैक पीसीबी स्पीकर क्रॉसओवर नेटवर्क का टॉप व्यू",
+          mr: "ब्लॅक पीसीबी स्पीकर क्रॉसओव्हर नेटवर्कचे वरचे दृश्य",
+        },
+      },
+      {
+        src: "/images/components/crossovers/crossover-green-top.jpg",
+        alt: {
+          en: "Top-down view of green PCB speaker crossover network with twin protection lamps",
+          hi: "प्रोटेक्शन लैंप के साथ क्रॉसओवर नेटवर्क बोर्ड का टॉप व्यू",
+          mr: "प्रोटेक्शन लॅम्पसह क्रॉसओव्हर नेटवर्क बोर्डचे वरचे दृश्य",
+        },
+      },
+    ] satisfies ImageAsset[],
     drivers: null as ImageAsset | null,
     highs: null as ImageAsset | null,
   },

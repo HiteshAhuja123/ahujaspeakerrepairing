@@ -68,6 +68,7 @@ function ComponentSchematic({ kind }: { kind: "crossovers" | "drivers" | "highs"
 export function ComponentsCatalogue() {
   const { t, locale } = useLanguage();
   const [activeDiaphragm, setActiveDiaphragm] = useState(0);
+  const [activeCrossover, setActiveCrossover] = useState(0);
 
   const diaphragmItem = t.components.items[0];
   const otherItems = t.components.items.slice(1);
@@ -183,7 +184,13 @@ export function ComponentsCatalogue() {
         <div className="mt-5 grid gap-5 md:grid-cols-3">
           {otherItems.map((item, idx) => {
             const slotKey = item.id as "crossovers" | "drivers" | "highs";
-            const realPhoto = assets.components[slotKey];
+            const crossoverPhotos = slotKey === "crossovers" ? assets.components.crossovers : null;
+            const singlePhoto =
+              slotKey === "drivers"
+                ? assets.components.drivers
+                : slotKey === "highs"
+                  ? assets.components.highs
+                  : null;
 
             return (
               <Reveal
@@ -201,11 +208,50 @@ export function ComponentsCatalogue() {
                     </span>
                   </div>
 
-                  {realPhoto ? (
-                    <div className="relative mb-5 aspect-[16/9] w-full overflow-hidden rounded-xl bg-white">
+                  {crossoverPhotos && crossoverPhotos.length > 0 ? (
+                    <div className="mb-5">
+                      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl border border-slate/10 bg-white">
+                        <Image
+                          src={crossoverPhotos[activeCrossover].src}
+                          alt={crossoverPhotos[activeCrossover].alt[locale]}
+                          fill
+                          sizes="(min-width: 768px) 30vw, 100vw"
+                          className="object-contain p-3"
+                        />
+                      </div>
+                      <div className="mt-2 grid grid-cols-4 gap-1.5">
+                        {crossoverPhotos.map((photo, cIdx) => {
+                          const isActive = cIdx === activeCrossover;
+                          return (
+                            <button
+                              key={photo.src}
+                              type="button"
+                              onClick={() => setActiveCrossover(cIdx)}
+                              aria-label={`${item.title} ${cIdx + 1}`}
+                              aria-pressed={isActive}
+                              className={`relative aspect-square cursor-pointer overflow-hidden rounded-lg border bg-white transition ${
+                                isActive
+                                  ? "border-bronze ring-2 ring-bronze/35"
+                                  : "border-slate/15 opacity-75 hover:opacity-100"
+                              }`}
+                            >
+                              <Image
+                                src={photo.src}
+                                alt={photo.alt[locale]}
+                                fill
+                                sizes="80px"
+                                className="object-contain p-1"
+                              />
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  ) : singlePhoto ? (
+                    <div className="relative mb-5 aspect-[4/3] w-full overflow-hidden rounded-xl border border-slate/10 bg-white">
                       <Image
-                        src={realPhoto.src}
-                        alt={realPhoto.alt[locale]}
+                        src={singlePhoto.src}
+                        alt={singlePhoto.alt[locale]}
                         fill
                         sizes="(min-width: 768px) 30vw, 100vw"
                         className="object-contain p-3"
