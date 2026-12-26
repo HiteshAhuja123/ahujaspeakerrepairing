@@ -15,16 +15,19 @@ export function Hero() {
   return (
     <section
       id="home"
-      className="relative flex min-h-[100svh] flex-col justify-between overflow-hidden bg-obsidian pt-20 text-ivory"
+      className="relative flex min-h-[100svh] flex-col justify-between overflow-hidden bg-[#0e1319] pt-20 text-ivory"
     >
-      {/* Subtle architectural grid lines — industrial audio console feel */}
+      {/* Rich dark studio gradient with subtle warm bronze stage glow */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 opacity-[0.045]"
+        className="pointer-events-none absolute inset-0"
         style={{
-          backgroundImage:
-            "linear-gradient(to right, #f6f5f0 1px, transparent 1px), linear-gradient(to bottom, #f6f5f0 1px, transparent 1px)",
-          backgroundSize: "72px 72px",
+          background: [
+            "radial-gradient(ellipse 62% 52% at 50% 42%, rgba(184, 134, 75, 0.17) 0%, rgba(184, 134, 75, 0.05) 45%, transparent 74%)",
+            "radial-gradient(ellipse 48% 42% at 14% 24%, rgba(30, 91, 87, 0.14) 0%, transparent 70%)",
+            "radial-gradient(ellipse 48% 42% at 86% 24%, rgba(30, 91, 87, 0.12) 0%, transparent 70%)",
+            "linear-gradient(180deg, #151d26 0%, #10161d 48%, #0b0f14 100%)",
+          ].join(", "),
         }}
       />
 
@@ -34,7 +37,15 @@ export function Hero() {
           {/* LEFT SPEAKER — Desktop/Large Tablet framing */}
           <div className="relative hidden lg:col-span-3 lg:flex lg:items-center lg:justify-start">
             <Reveal delay={0.14} y={24} className="relative w-full max-w-[380px] -ml-8 xl:-ml-12">
-              <div className="relative aspect-[3/4] w-full overflow-hidden">
+              <div
+                className="relative aspect-[3/4] w-full overflow-hidden mix-blend-lighten"
+                style={{
+                  maskImage:
+                    "radial-gradient(ellipse 68% 66% at 52% 50%, black 52%, transparent 94%)",
+                  WebkitMaskImage:
+                    "radial-gradient(ellipse 68% 66% at 52% 50%, black 52%, transparent 94%)",
+                }}
+              >
                 <Image
                   src={assets.hero.leftSpeaker.src}
                   alt={assets.hero.leftSpeaker.alt[locale]}
@@ -42,15 +53,6 @@ export function Hero() {
                   priority
                   sizes="(min-width: 1280px) 340px, 26vw"
                   className="object-contain object-center select-none"
-                />
-                {/* Soft edge fade seamlessly melting image into #11161C */}
-                <div
-                  aria-hidden
-                  className="pointer-events-none absolute inset-0"
-                  style={{
-                    background:
-                      "radial-gradient(ellipse 68% 68% at 52% 50%, transparent 56%, #11161c 100%)",
-                  }}
                 />
               </div>
             </Reveal>
@@ -107,7 +109,15 @@ export function Hero() {
           {/* RIGHT SPEAKER — Desktop/Large Tablet framing */}
           <div className="relative hidden lg:col-span-3 lg:flex lg:items-center lg:justify-end">
             <Reveal delay={0.18} y={24} className="relative w-full max-w-[380px] -mr-8 xl:-mr-12">
-              <div className="relative aspect-[3/4] w-full overflow-hidden">
+              <div
+                className="relative aspect-[3/4] w-full overflow-hidden mix-blend-lighten"
+                style={{
+                  maskImage:
+                    "radial-gradient(ellipse 68% 66% at 48% 50%, black 52%, transparent 94%)",
+                  WebkitMaskImage:
+                    "radial-gradient(ellipse 68% 66% at 48% 50%, black 52%, transparent 94%)",
+                }}
+              >
                 <Image
                   src={assets.hero.rightSpeaker.src}
                   alt={assets.hero.rightSpeaker.alt[locale]}
@@ -116,14 +126,6 @@ export function Hero() {
                   sizes="(min-width: 1280px) 340px, 26vw"
                   className="object-contain object-center select-none"
                 />
-                <div
-                  aria-hidden
-                  className="pointer-events-none absolute inset-0"
-                  style={{
-                    background:
-                      "radial-gradient(ellipse 68% 68% at 48% 50%, transparent 56%, #11161c 100%)",
-                  }}
-                />
               </div>
             </Reveal>
           </div>
@@ -131,9 +133,17 @@ export function Hero() {
 
         {/* MOBILE & TABLET INTELLIGENT TWIN-SPEAKER ARRANGEMENT (< lg) */}
         <Reveal delay={0.35} className="mt-8 lg:hidden">
-          <div className="relative mx-auto max-w-md rounded-3xl border border-ivory/10 bg-obsidian px-3 py-4">
+          <div className="relative mx-auto max-w-md rounded-3xl border border-ivory/10 bg-white/[0.03] px-3 py-4 backdrop-blur-sm">
             <div className="grid grid-cols-2 items-center gap-2">
-              <div className="relative aspect-[4/5] w-full overflow-hidden">
+              <div
+                className="relative aspect-[4/5] w-full overflow-hidden mix-blend-lighten"
+                style={{
+                  maskImage:
+                    "radial-gradient(ellipse 72% 70% at 50% 50%, black 54%, transparent 95%)",
+                  WebkitMaskImage:
+                    "radial-gradient(ellipse 72% 70% at 50% 50%, black 54%, transparent 95%)",
+                }}
+              >
                 <Image
                   src={assets.hero.leftSpeaker.src}
                   alt={assets.hero.leftSpeaker.alt[locale]}
@@ -142,16 +152,16 @@ export function Hero() {
                   sizes="45vw"
                   className="object-contain"
                 />
-                <div
-                  aria-hidden
-                  className="pointer-events-none absolute inset-0"
-                  style={{
-                    background:
-                      "radial-gradient(ellipse 72% 72% at 50% 50%, transparent 58%, #11161c 100%)",
-                  }}
-                />
               </div>
-              <div className="relative aspect-[4/5] w-full overflow-hidden">
+              <div
+                className="relative aspect-[4/5] w-full overflow-hidden mix-blend-lighten"
+                style={{
+                  maskImage:
+                    "radial-gradient(ellipse 72% 70% at 50% 50%, black 54%, transparent 95%)",
+                  WebkitMaskImage:
+                    "radial-gradient(ellipse 72% 70% at 50% 50%, black 54%, transparent 95%)",
+                }}
+              >
                 <Image
                   src={assets.hero.rightSpeaker.src}
                   alt={assets.hero.rightSpeaker.alt[locale]}
@@ -159,14 +169,6 @@ export function Hero() {
                   priority
                   sizes="45vw"
                   className="object-contain"
-                />
-                <div
-                  aria-hidden
-                  className="pointer-events-none absolute inset-0"
-                  style={{
-                    background:
-                      "radial-gradient(ellipse 72% 72% at 50% 50%, transparent 58%, #11161c 100%)",
-                  }}
                 />
               </div>
             </div>

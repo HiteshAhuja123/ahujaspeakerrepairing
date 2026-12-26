@@ -52,7 +52,7 @@ export const assets = {
       },
     },
     visitingCard: {
-      src: "/images/brand/visiting-card.jpg",
+      src: "/images/brand/visiting-card-clean.jpg",
       alt: {
         en: "Original AHUJA SPEAKERS visiting card showing P. D. Ahuja, address and hours",
         hi: "AHUJA SPEAKERS का मूल विज़िटिंग कार्ड — पी. डी. आहूजा, पता और समय",
