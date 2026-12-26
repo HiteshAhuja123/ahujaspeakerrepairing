@@ -2,6 +2,7 @@
 
 import { Header, MobileActionBar } from "@/components/Header";
 import { Hero } from "@/sections/Hero";
+import { BrandsMarquee } from "@/sections/BrandsMarquee";
 import { Legacy } from "@/sections/Legacy";
 import { RepairServices } from "@/sections/RepairServices";
 import { HMAudio } from "@/sections/HMAudio";
@@ -16,6 +17,7 @@ export function HomeClient() {
       <Header />
       <main id="main-content">
         <Hero />
+        <BrandsMarquee />
         <Legacy />
         <RepairServices />
         <HMAudio />
