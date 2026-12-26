@@ -4,7 +4,6 @@ import Image from "next/image";
 import { ArrowDownRight, CalendarCheck2, MessageCircle } from "lucide-react";
 import { Button } from "@/components/Button";
 import { Reveal, RevealText } from "@/components/Motion";
-import { AhujaLogo } from "@/components/Wordmark";
 import { useLanguage } from "@/i18n/LanguageContext";
 import { assets } from "@/data/assets";
 import { links } from "@/lib/links";
@@ -15,7 +14,7 @@ export function Hero() {
   return (
     <section
       id="home"
-      className="relative flex min-h-[100svh] flex-col justify-between overflow-hidden bg-[#0e1319] pt-20 text-ivory"
+      className="relative flex min-h-[100svh] flex-col justify-between overflow-hidden bg-[#0e1319] pb-20 pt-20 text-ivory sm:pb-0"
     >
       {/* Rich dark studio gradient with subtle warm bronze stage glow */}
       <div
@@ -38,7 +37,7 @@ export function Hero() {
           <div className="relative hidden lg:col-span-3 lg:flex lg:items-center lg:justify-start">
             <Reveal delay={0.14} y={24} className="relative w-full max-w-[380px] -ml-8 xl:-ml-12">
               <div
-                className="relative aspect-[3/4] w-full overflow-hidden mix-blend-lighten"
+                className="relative aspect-[3/4] w-full -rotate-[30deg] overflow-hidden mix-blend-lighten"
                 style={{
                   maskImage:
                     "radial-gradient(ellipse 68% 66% at 52% 50%, black 52%, transparent 94%)",
@@ -59,31 +58,84 @@ export function Hero() {
           </div>
 
           {/* CENTER HEADLINE & CTAs — Dominant focal point */}
-          <div className="relative z-10 mx-auto flex max-w-3xl flex-col items-center text-center lg:col-span-6">
-            <Reveal>
-              <p className="t-eyebrow !text-bronze mb-5 inline-flex items-center gap-3 rounded-full border border-bronze/30 bg-bronze/10 px-4 py-1.5">
-                <span className="size-1.5 rounded-full bg-bronze" aria-hidden />
-                <span>{t.hero.eyebrow}</span>
+          <div className="relative z-10 mx-auto flex w-full min-w-0 max-w-3xl flex-col items-center text-center lg:col-span-6">
+            <Reveal className="max-w-full">
+              <p className="mb-6 inline-flex max-w-full items-center gap-2 rounded-full border border-bronze/30 bg-bronze/10 px-3 py-1.5 text-[0.62rem] font-bold uppercase tracking-[0.11em] text-bronze sm:mb-5 sm:gap-3 sm:px-4 sm:text-[0.72rem] sm:tracking-[0.22em]">
+                <span className="size-1.5 shrink-0 rounded-full bg-bronze" aria-hidden />
+                <span className="truncate">{t.hero.eyebrow}</span>
               </p>
             </Reveal>
 
-            <RevealText
-              key={`hero-h1-${locale}`}
-              as="h1"
-              text={t.hero.headline}
-              delay={0.08}
-              className="t-hero text-ivory"
-            />
+            {/* Headline stage with flanking twin speakers on mobile & tablet (< lg) */}
+            <div className="relative flex w-full min-w-0 items-center justify-center py-4 sm:py-4 lg:py-0">
+              {/* Mobile/Tablet LEFT speaker — uncropped, framing left edge */}
+              <div
+                aria-hidden
+                className="pointer-events-none absolute -left-4 top-1/2 z-0 w-[96px] -translate-y-1/2 sm:-left-6 sm:w-[175px] md:-left-4 md:w-[225px] lg:hidden"
+              >
+                <div
+                  className="relative aspect-[3/4] w-full -rotate-[30deg] overflow-hidden mix-blend-lighten"
+                  style={{
+                    maskImage:
+                      "radial-gradient(ellipse 68% 66% at 52% 50%, black 52%, transparent 94%)",
+                    WebkitMaskImage:
+                      "radial-gradient(ellipse 68% 66% at 52% 50%, black 52%, transparent 94%)",
+                  }}
+                >
+                  <Image
+                    src={assets.hero.leftSpeaker.src}
+                    alt=""
+                    fill
+                    priority
+                    sizes="(min-width: 768px) 230px, (min-width: 640px) 180px, 96px"
+                    className="object-contain object-center select-none"
+                  />
+                </div>
+              </div>
 
-            <Reveal delay={0.28}>
-              <p className="mt-6 max-w-xl text-[clamp(1rem,1.45vw,1.2rem)] leading-relaxed text-ivory/72">
+              {/* Mobile/Tablet RIGHT speaker — uncropped, framing right edge */}
+              <div
+                aria-hidden
+                className="pointer-events-none absolute -right-5 top-1/2 z-0 w-[96px] -translate-y-1/2 sm:-right-8 sm:w-[175px] md:-right-6 md:w-[225px] lg:hidden"
+              >
+                <div
+                  className="relative aspect-[3/4] w-full rotate-[30deg] overflow-hidden mix-blend-lighten"
+                  style={{
+                    maskImage:
+                      "radial-gradient(ellipse 68% 66% at 48% 50%, black 52%, transparent 94%)",
+                    WebkitMaskImage:
+                      "radial-gradient(ellipse 68% 66% at 48% 50%, black 52%, transparent 94%)",
+                  }}
+                >
+                  <Image
+                    src={assets.hero.rightSpeaker.src}
+                    alt=""
+                    fill
+                    priority
+                    sizes="(min-width: 768px) 230px, (min-width: 640px) 180px, 96px"
+                    className="object-contain object-center select-none"
+                  />
+                </div>
+              </div>
+
+              <RevealText
+                key={`hero-h1-${locale}`}
+                as="h1"
+                text={t.hero.headline}
+                delay={0.08}
+                className="t-hero relative z-10 px-[78px] text-ivory drop-shadow-[0_2px_20px_rgba(11,15,20,0.95)] max-sm:!text-[1.45rem] max-sm:!leading-[1.1] sm:px-20 md:px-24 lg:px-0 lg:drop-shadow-none"
+              />
+            </div>
+
+            <Reveal delay={0.28} className="max-w-full">
+              <p className="relative z-10 mx-auto mt-6 max-w-sm text-[0.95rem] leading-relaxed text-ivory/75 sm:max-w-xl sm:text-[clamp(1rem,1.45vw,1.2rem)]">
                 {t.hero.supportingCopy}
               </p>
             </Reveal>
 
             <Reveal
               delay={0.3}
-              className="mt-8 flex w-full flex-col items-stretch justify-center gap-3 sm:w-auto sm:flex-row sm:flex-wrap xl:flex-nowrap sm:items-center"
+              className="mt-8 hidden w-full flex-col items-stretch justify-center gap-3 sm:flex sm:w-auto sm:flex-row sm:flex-wrap sm:items-center xl:flex-nowrap"
             >
               <Button href="#services" variant="light" className="w-full whitespace-nowrap px-5 sm:w-auto">
                 <span>{t.hero.ctaExplore}</span>
@@ -110,7 +162,7 @@ export function Hero() {
           <div className="relative hidden lg:col-span-3 lg:flex lg:items-center lg:justify-end">
             <Reveal delay={0.18} y={24} className="relative w-full max-w-[380px] -mr-8 xl:-mr-12">
               <div
-                className="relative aspect-[3/4] w-full overflow-hidden mix-blend-lighten"
+                className="relative aspect-[3/4] w-full rotate-[30deg] overflow-hidden mix-blend-lighten"
                 style={{
                   maskImage:
                     "radial-gradient(ellipse 68% 66% at 48% 50%, black 52%, transparent 94%)",
@@ -130,57 +182,6 @@ export function Hero() {
             </Reveal>
           </div>
         </div>
-
-        {/* MOBILE & TABLET INTELLIGENT TWIN-SPEAKER ARRANGEMENT (< lg) */}
-        <Reveal delay={0.35} className="mt-8 lg:hidden">
-          <div className="relative mx-auto max-w-md rounded-3xl border border-ivory/10 bg-white/[0.03] px-3 py-4 backdrop-blur-sm">
-            <div className="grid grid-cols-2 items-center gap-2">
-              <div
-                className="relative aspect-[4/5] w-full overflow-hidden mix-blend-lighten"
-                style={{
-                  maskImage:
-                    "radial-gradient(ellipse 72% 70% at 50% 50%, black 54%, transparent 95%)",
-                  WebkitMaskImage:
-                    "radial-gradient(ellipse 72% 70% at 50% 50%, black 54%, transparent 95%)",
-                }}
-              >
-                <Image
-                  src={assets.hero.leftSpeaker.src}
-                  alt={assets.hero.leftSpeaker.alt[locale]}
-                  fill
-                  priority
-                  sizes="45vw"
-                  className="object-contain"
-                />
-              </div>
-              <div
-                className="relative aspect-[4/5] w-full overflow-hidden mix-blend-lighten"
-                style={{
-                  maskImage:
-                    "radial-gradient(ellipse 72% 70% at 50% 50%, black 54%, transparent 95%)",
-                  WebkitMaskImage:
-                    "radial-gradient(ellipse 72% 70% at 50% 50%, black 54%, transparent 95%)",
-                }}
-              >
-                <Image
-                  src={assets.hero.rightSpeaker.src}
-                  alt={assets.hero.rightSpeaker.alt[locale]}
-                  fill
-                  priority
-                  sizes="45vw"
-                  className="object-contain"
-                />
-              </div>
-            </div>
-            {/* Original AHUJA wordmark anchored between the twin speakers */}
-            <div className="mt-2 flex flex-col items-center border-t border-ivory/10 pt-3">
-              <AhujaLogo className="h-5 text-ivory/90" />
-              <span className="mt-1.5 text-[0.6rem] font-bold uppercase tracking-[0.42em] text-bronze">
-                SPEAKERS · EST. 1990
-              </span>
-            </div>
-          </div>
-        </Reveal>
       </div>
 
       {/* Bottom architectural metadata bar */}
