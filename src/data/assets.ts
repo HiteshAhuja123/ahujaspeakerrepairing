@@ -59,6 +59,30 @@ export const assets = {
         mr: "AHUJA SPEAKERS चे मूळ व्हिजिटिंग कार्ड — पी. डी. आहूजा, पत्ता व वेळ",
       },
     },
+    interior: {
+      src: "/images/shop/shop-interior.jpg",
+      alt: {
+        en: "AHUJA SPEAKERS shop entrance and walk-in service counter under the DJ Speakers Repairing & Reconing signboard",
+        hi: "डीजे स्पीकर रिपेयरिंग व रीकोनिंग बोर्ड के नीचे AHUJA SPEAKERS की दुकान और सर्विस काउंटर",
+        mr: "डीजे स्पीकर रिपेअरिंग व रिकोनिंग बोर्डखाली AHUJA SPEAKERS चे दुकान व सर्व्हिस काउंटर",
+      },
+    },
+    counterInspection: {
+      src: "/images/shop/counter-inspection.jpg",
+      alt: {
+        en: "DJ operators inspecting a speaker directly at the AHUJA SPEAKERS workshop counter",
+        hi: "AHUJA SPEAKERS काउंटर पर ग्राहकों के साथ डीजे स्पीकर की सीधी जाँच",
+        mr: "AHUJA SPEAKERS काउंटरवर ग्राहकांसोबत डीजे स्पीकरची थेट तपासणी",
+      },
+    },
+    speakerRacks: {
+      src: "/images/shop/speaker-racks.jpg",
+      alt: {
+        en: "Organized workshop shelves holding reconed and repaired DJ speakers of all sizes ready for pickup",
+        hi: "वर्कशॉप के शेल्फ पर सभी साइज के रिपेयर व रीकोन किए हुए डीजे स्पीकर",
+        mr: "वर्कशॉपमधील रॅक्सवर सर्व साईजचे रिपेअर व रिकोन केलेले डीजे स्पीकर्स",
+      },
+    },
   },
   diaphragms: [
     {

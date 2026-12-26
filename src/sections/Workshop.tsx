@@ -5,6 +5,37 @@ import { Reveal, RevealText } from "@/components/Motion";
 import { useLanguage } from "@/i18n/LanguageContext";
 import { assets } from "@/data/assets";
 
+const GALLERY_CARDS = [
+  {
+    asset: assets.shop.counterInspection,
+    tag: { en: "Live Counter", hi: "सीधा काउंटर", mr: "थेट काउंटर" },
+    title: {
+      en: "Face-to-Face Speaker Assessment",
+      hi: "काउंटर पर सीधी स्पीकर जाँच",
+      mr: "काउंटरवर थेट स्पीकर तपासणी",
+    },
+    copy: {
+      en: "Bring your DJ woofer or subwoofer directly to our counter for honest inspection and clear repair guidance.",
+      hi: "अपने डीजे वूफर या सबवूफर को सीधे काउंटर पर लाएं — सही जाँच और साफ सलाह के लिए।",
+      mr: "तुमचा डीजे वूफर किंवा सबवूफर थेट काउंटरवर आणा — अचूक तपासणी आणि योग्य सल्ल्यासाठी.",
+    },
+  },
+  {
+    asset: assets.shop.speakerRacks,
+    tag: { en: "All Sizes · Ready Stock", hi: "सभी साइज · व्यवस्थित स्टॉक", mr: "सर्व साईज · तयार स्टॉक" },
+    title: {
+      en: "Organized Racks for Every Speaker Size",
+      hi: "हर साइज के स्पीकर के लिए अलग रैक",
+      mr: "प्रत्येक साईजच्या स्पीकरसाठी सुव्यवस्थित रॅक्स",
+    },
+    copy: {
+      en: "From compact monitors to heavy-duty DJ subwoofers — every unit is safely wrapped, labelled and kept ready for handover.",
+      hi: "छोटे स्पीकर से लेकर बड़े डीजे सबवूफर तक — हर यूनिट सुरक्षित पैक करके डिलीवरी के लिए तैयार रखी जाती है।",
+      mr: "लहान स्पीकरपासून मोठ्या डीजे सबवूफरपर्यंत — प्रत्येक युनिट सुरक्षित पॅक करून देण्यासाठी तयार ठेवले जाते.",
+    },
+  },
+] as const;
+
 export function Workshop() {
   const { t, locale } = useLanguage();
 
@@ -35,8 +66,8 @@ export function Workshop() {
             <div className="flex h-full flex-col overflow-hidden rounded-[1.5rem] border border-slate/12 bg-white">
               <div className="relative aspect-[4/3] w-full flex-1 sm:min-h-[22rem]">
                 <Image
-                  src={assets.shop.storefront.src}
-                  alt={assets.shop.storefront.alt[locale]}
+                  src={assets.shop.interior.src}
+                  alt={assets.shop.interior.alt[locale]}
                   fill
                   sizes="(min-width: 1024px) 58vw, 100vw"
                   className="object-cover object-center"
@@ -90,6 +121,36 @@ export function Workshop() {
               </dl>
             </Reveal>
           </div>
+        </div>
+
+        {/* Real Workshop Gallery — Live Counter & Speaker Racks */}
+        <div className="mt-6 grid gap-6 md:grid-cols-2">
+          {GALLERY_CARDS.map((card, i) => (
+            <Reveal key={card.asset.src} delay={0.12 + i * 0.08}>
+              <figure className="flex h-full flex-col overflow-hidden rounded-[1.5rem] border border-slate/12 bg-white">
+                <div className="relative aspect-[4/3] w-full overflow-hidden">
+                  <Image
+                    src={card.asset.src}
+                    alt={card.asset.alt[locale]}
+                    fill
+                    sizes="(min-width: 768px) 50vw, 100vw"
+                    className="object-cover object-center"
+                  />
+                </div>
+                <figcaption className="flex-1 border-t border-slate/10 p-5 sm:p-6">
+                  <p className="text-[0.7rem] font-bold uppercase tracking-[0.16em] text-bronze-deep">
+                    {card.tag[locale]}
+                  </p>
+                  <h3 className="mt-1.5 font-display text-lg font-bold tracking-tight text-slate sm:text-xl">
+                    {card.title[locale]}
+                  </h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-muted">
+                    {card.copy[locale]}
+                  </p>
+                </figcaption>
+              </figure>
+            </Reveal>
+          ))}
         </div>
       </div>
     </section>

@@ -30,7 +30,7 @@ export function RepairServices() {
         </div>
 
         {/* 4 Core Repair Capabilities */}
-        <div className="mt-12 grid gap-4 sm:grid-cols-2">
+        <div className="mt-12 hidden gap-4 sm:grid-cols-2 md:grid">
           {t.repair.capabilities.map((cap, i) => (
             <Reveal
               key={cap.code}

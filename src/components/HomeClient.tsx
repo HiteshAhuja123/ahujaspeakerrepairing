@@ -20,9 +20,9 @@ export function HomeClient() {
         <BrandsMarquee />
         <Legacy />
         <RepairServices />
+        <Workshop />
         <HMAudio />
         <ComponentsCatalogue />
-        <Workshop />
         <Contact />
       </main>
       <Footer />
