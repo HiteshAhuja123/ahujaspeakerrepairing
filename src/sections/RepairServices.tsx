@@ -1,12 +1,10 @@
 "use client";
 
-import { CalendarCheck2, CheckCircle2, MessageCircle, Wrench } from "lucide-react";
+import { CalendarCheck2, CheckCircle2, MessageCircle } from "lucide-react";
 import { Button } from "@/components/Button";
 import { Reveal, RevealText } from "@/components/Motion";
 import { useLanguage } from "@/i18n/LanguageContext";
 import { links } from "@/lib/links";
-
-const SIZE_INDICATORS = ['6"', '8"', '10"', '12"', '15"', '18"', '21"', "All Sizes"];
 
 export function RepairServices() {
   const { t, locale } = useLanguage();
@@ -31,53 +29,8 @@ export function RepairServices() {
           </Reveal>
         </div>
 
-        {/* All-Sizes Highlight Banner */}
-        <Reveal delay={0.12} className="mt-12">
-          <div className="overflow-hidden rounded-[1.5rem] bg-slate p-6 text-ivory sm:p-8 lg:p-10">
-            <div className="grid gap-6 lg:grid-cols-12 lg:items-center">
-              <div className="lg:col-span-7">
-                <span className="inline-flex items-center gap-2 rounded-full border border-bronze/40 bg-bronze/15 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-bronze">
-                  <Wrench size={14} aria-hidden />
-                  <span>{t.repair.allSizesBadge}</span>
-                </span>
-                <h3 className="t-h3 mt-4 text-ivory">{t.repair.allSizesTitle}</h3>
-                <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ivory/75 sm:text-base">
-                  {t.repair.allSizesBody}
-                </p>
-              </div>
-              <div className="lg:col-span-5">
-                <div className="rounded-2xl border border-ivory/10 bg-obsidian/40 p-3">
-                  <div className="grid grid-cols-4 gap-2">
-                    {SIZE_INDICATORS.map((size) => {
-                      const isAll = size === "All Sizes";
-                      return (
-                        <span
-                          key={size}
-                          className={`flex h-12 items-center justify-center rounded-xl px-2 text-center font-display text-sm font-bold tracking-tight ${
-                            isAll
-                              ? "bg-bronze text-obsidian"
-                              : "border border-ivory/15 bg-white/[0.05] text-ivory"
-                          }`}
-                        >
-                          {isAll
-                            ? locale === "hi"
-                              ? "सभी +"
-                              : locale === "mr"
-                                ? "सर्व +"
-                                : "All +"
-                            : size}
-                        </span>
-                      );
-                    })}
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </Reveal>
-
         {/* 4 Core Repair Capabilities */}
-        <div className="mt-8 grid gap-4 sm:grid-cols-2">
+        <div className="mt-12 grid gap-4 sm:grid-cols-2">
           {t.repair.capabilities.map((cap, i) => (
             <Reveal
               key={cap.code}

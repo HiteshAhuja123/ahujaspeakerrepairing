@@ -38,23 +38,6 @@ export const en: TranslationDictionary = {
       "Founded in 1990 by P. D. Ahuja at Maruti Shopping Complex in Ulhasnagar, AHUJA SPEAKERS has spent decades keeping professional DJ sound systems running reliably through weddings, processions, live events and functions.",
     paragraph2:
       "We are a real workshop with a physical counter where DJ operators, sound-system owners and audio technicians bring speakers of every size for honest assessment, skilled reconing and dependable replacement components.",
-    pillars: [
-      {
-        label: "Established",
-        value: "1990",
-        detail: "Serving professional DJ audio continuously from Ulhasnagar.",
-      },
-      {
-        label: "Repair Scope",
-        value: "All Sizes",
-        detail: "From compact monitors to oversized DJ subwoofers — every size repaired.",
-      },
-      {
-        label: "Direct Service",
-        value: "P. D. Ahuja",
-        detail: "Walk-in workshop counter at Maruti Shopping Complex, Near Bharat Talkies.",
-      },
-    ],
     audienceLabel: "Built for audio professionals",
     audiences: [
       "DJ Operators",
@@ -70,10 +53,6 @@ export const en: TranslationDictionary = {
     heading: "DJ Speaker Repair & Reconing.",
     intro:
       "Repair and reconing is the heart of our workshop. When a speaker fails before a wedding season or major booking, you need accurate diagnosis and clean workmanship — not guesswork.",
-    allSizesBadge: "All Speaker Sizes Supported",
-    allSizesTitle: "We repair speakers of ALL sizes — not just 10, 12, 15 or 18 inches.",
-    allSizesBody:
-      "Whether it is a compact speaker, a standard 10\", 12\", 15\" or 18\" DJ unit, or a heavy-duty or uncommon speaker size, bring it to our workshop or share photos on WhatsApp for guidance.",
     capabilities: [
       {
         code: "01",

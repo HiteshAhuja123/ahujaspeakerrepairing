@@ -40,11 +40,6 @@ export interface TranslationDictionary {
     heading: string;
     paragraph1: string;
     paragraph2: string;
-    pillars: {
-      label: string;
-      value: string;
-      detail: string;
-    }[];
     audienceLabel: string;
     audiences: string[];
     storefrontCaption: string;
@@ -53,9 +48,6 @@ export interface TranslationDictionary {
     eyebrow: string;
     heading: string;
     intro: string;
-    allSizesBadge: string;
-    allSizesTitle: string;
-    allSizesBody: string;
     capabilities: {
       code: string;
       title: string;

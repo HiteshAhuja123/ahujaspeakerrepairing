@@ -35,7 +35,7 @@ export function Legacy() {
           </Reveal>
         </div>
 
-        {/* Right: Heritage Narrative & Pillars */}
+        {/* Right: Heritage Narrative */}
         <div className="flex flex-col justify-between lg:col-span-7 lg:pt-8">
           <RevealText
             key={`legacy-h2-${locale}`}
@@ -50,27 +50,6 @@ export function Legacy() {
             <Reveal delay={0.18}>
               <p className="t-lead">{t.legacy.paragraph2}</p>
             </Reveal>
-          </div>
-
-          {/* 3 Factual Business Pillars */}
-          <div className="mt-10 grid gap-px overflow-hidden rounded-2xl border border-slate/12 bg-slate/12 sm:grid-cols-3">
-            {t.legacy.pillars.map((pillar, i) => (
-              <Reveal
-                key={pillar.label}
-                delay={0.08 * i}
-                className="flex flex-col justify-between bg-ivory p-5 sm:p-6"
-              >
-                <div>
-                  <p className="text-[0.7rem] font-bold uppercase tracking-[0.18em] text-bronze-deep">
-                    {pillar.label}
-                  </p>
-                  <p className="mt-2 font-display text-2xl font-extrabold tracking-tight text-slate sm:text-[1.7rem]">
-                    {pillar.value}
-                  </p>
-                </div>
-                <p className="mt-3 text-xs leading-relaxed text-muted">{pillar.detail}</p>
-              </Reveal>
-            ))}
           </div>
 
           {/* Target B2B / Pro Audio Customers */}
